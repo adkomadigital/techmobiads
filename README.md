@@ -68,6 +68,8 @@ The admin dashboard includes recent contact leads and a read-only settings page 
 
 Open `http://localhost:3000/api/test-db` to test MySQL authentication without creating a database or tables. It returns `200` on success or `503` on failure; the detailed error is logged in the terminal running Next.js.
 
+On the first application database request, Sequelize creates any missing model tables. The configured database user must have permission to create tables during initial setup.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

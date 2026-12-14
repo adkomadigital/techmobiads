@@ -24,7 +24,7 @@ const connectionConfig = {
 
 const globalForDatabase = globalThis as typeof globalThis & {
   techmobiadsSequelize?: Sequelize;
-  techmobiadsSchemaReady?: Promise<void>;
+  techmobiadsDatabaseReady?: Promise<Sequelize>;
 };
 
 async function ensureDatabaseExists() {
@@ -55,9 +55,32 @@ export async function testDatabaseConnection() {
 }
 
 export async function getDatabase() {
-  if (!globalForDatabase.techmobiadsSequelize) {
-    await ensureDatabaseExists();
-    globalForDatabase.techmobiadsSequelize = new Sequelize({
+  let databaseReady = globalForDatabase.techmobiadsDatabaseReady;
+  if (!databaseReady) {
+    databaseReady = initializeDatabase();
+    globalForDatabase.techmobiadsDatabaseReady = databaseReady;
+  }
+
+  let sequelize: Sequelize;
+  try {
+    sequelize = await databaseReady;
+  } catch (error) {
+    if (globalForDatabase.techmobiadsDatabaseReady === databaseReady) {
+      globalForDatabase.techmobiadsDatabaseReady = undefined;
+    }
+    throw error;
+  }
+
+  initializeAdminUserModel(sequelize);
+  initializeContactLeadModel(sequelize);
+  return sequelize;
+}
+
+async function initializeDatabase() {
+  await ensureDatabaseExists();
+  const sequelize =
+    globalForDatabase.techmobiadsSequelize ||
+    new Sequelize({
       ...connectionConfig,
       database: databaseName,
       pool: {
@@ -67,28 +90,24 @@ export async function getDatabase() {
         idle: 10000,
       },
     });
-  }
 
-  if (!globalForDatabase.techmobiadsSchemaReady) {
-    globalForDatabase.techmobiadsSchemaReady = initializeSchema(
-      globalForDatabase.techmobiadsSequelize
-    );
-  }
-
-  await globalForDatabase.techmobiadsSchemaReady;
-  const sequelize = globalForDatabase.techmobiadsSequelize;
-  if (!sequelize) {
-    throw new Error("Database connection was not initialized.");
-  }
-
+  globalForDatabase.techmobiadsSequelize = sequelize;
   initializeAdminUserModel(sequelize);
   initializeContactLeadModel(sequelize);
-  return sequelize;
-}
 
-async function initializeSchema(sequelize: Sequelize) {
-  initializeAdminUserModel(sequelize);
-  initializeContactLeadModel(sequelize);
-  await sequelize.authenticate();
-  await sequelize.sync();
+  try {
+    await sequelize.authenticate();
+    await sequelize.sync();
+    return sequelize;
+  } catch (error) {
+    if (globalForDatabase.techmobiadsSequelize === sequelize) {
+      globalForDatabase.techmobiadsSequelize = undefined;
+    }
+    try {
+      await sequelize.close();
+    } catch (closeError) {
+      console.error("Unable to close database after initialization failed", closeError);
+    }
+    throw error;
+  }
 }
