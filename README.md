@@ -16,9 +16,41 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+To test on a mobile device, open the Network URL shown by `next dev`. Add that URL's hostname or IP to `allowedDevOrigins` in `next.config.ts`, then restart the dev server.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The site uses the system Arial font stack to avoid loading unused web fonts.
+
+## Admin authentication
+
+Set `JWT_SECRET` and `ADMIN_REGISTRATION_KEY` in `.env.local` before using admin authentication. Both values must be at least 32 bytes; keep them private and restart the dev server after changing them. The registration key is required to prevent untrusted users from creating admin accounts.
+
+Create an admin using Postman:
+
+- Method: `POST`
+- URL: `http://localhost:3000/api/auth/register`
+- Header: `Content-Type: application/json`
+- Header: `x-admin-registration-key: <your ADMIN_REGISTRATION_KEY>`
+- JSON body:
+
+```json
+{
+  "name": "Site Admin",
+  "email": "admin@example.com",
+  "password": "your-admin-password"
+}
+```
+
+Successful registration returns `201 Created`. Invalid input returns `400`, an incorrect registration key returns `403`, an unset/invalid registration-key configuration returns `503`, a duplicate email returns `409`, and database errors return `500`.
+
+Sign in at `http://localhost:3000/login`. A successful login returns `200 OK`, sets a one-hour, HttpOnly JWT cookie, and redirects to `/admin/dashboard`; invalid credentials return `401`. All `/admin` routes require a valid admin JWT. The JWT secret must be configured for login to succeed.
+
+The admin dashboard includes recent contact leads and a read-only settings page for SMTP and site details. Values are read from the server environment; SMTP passwords are never displayed.
+
+## Database connectivity check
+
+Open `http://localhost:3000/api/test-db` to test MySQL authentication without creating a database or tables. It returns `200` on success or `503` on failure; the detailed error is logged in the terminal running Next.js.
 
 ## Learn More
 

@@ -8,8 +8,6 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +21,110 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.form-control {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #dbe2ec;
+  background: #f8fafc;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  color: #071342;
+  outline: none;
+  transition: border-color 150ms ease, background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+@media (max-width: 767px) {
+  .form-control {
+    font-size: 1rem;
+  }
+}
+
+.form-control::placeholder {
+  color: #94a3b8;
+}
+
+.form-control:focus {
+  border-color: #022378;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgb(2 35 120 / 10%);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes testimonial-card-enter-next {
+  0% {
+    opacity: 0;
+    transform: translateY(-5rem) rotate(-5deg) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0.4rem) rotate(1deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes testimonial-card-exit-next {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(5rem) rotate(5deg) scale(0.94);
+  }
+}
+
+@keyframes testimonial-card-enter-previous {
+  0% {
+    opacity: 0;
+    transform: translateY(5rem) rotate(5deg) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-0.4rem) rotate(-1deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes testimonial-card-exit-previous {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5rem) rotate(-5deg) scale(0.94);
+  }
+}
+
+.testimonial-card-in-next {
+  animation: testimonial-card-enter-next 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.testimonial-card-out-next {
+  animation: testimonial-card-exit-next 620ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.testimonial-card-in-previous {
+  animation: testimonial-card-enter-previous 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.testimonial-card-out-previous {
+  animation: testimonial-card-exit-previous 620ms cubic-bezier(0.4, 0, 1, 1) both;
 }
