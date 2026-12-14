@@ -24,15 +24,19 @@ The site uses the system Arial font stack to avoid loading unused web fonts.
 
 ## Production server (EC2)
 
-Install dependencies, build the production app, and start it on port `3300`:
+Install PM2 once, then install dependencies, build the production app, and start it with PM2:
 
 ```bash
+sudo npm install --global pm2
 npm ci
 npm run build
-npm start
+pm2 start ecosystem.config.cjs
+pm2 startup
+# Run the command printed by `pm2 startup`, then save the process list:
+pm2 save
 ```
 
-`npm run dev` remains on port `3000` for local development. For EC2, proxy traffic from Nginx or an Application Load Balancer to port `3300`; if exposing the app directly, allow inbound TCP `3300` in the instance security group and restrict the source where possible.
+The PM2 config runs the `npm start` script on port `3300`. Check the process with `pm2 status` and view logs with `pm2 logs techmobiads`. `npm run dev` remains on port `3000` for local development. For EC2, proxy traffic from Nginx or an Application Load Balancer to port `3300`; if exposing the app directly, allow inbound TCP `3300` in the instance security group and restrict the source where possible.
 
 ## Admin authentication
 
