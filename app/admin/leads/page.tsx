@@ -1,8 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import {
-  ContactLead,
-} from "@/src/server/models/contact.model";
+import { io } from "next/cache";
+import { ContactLead } from "@/src/server/models/contact.model";
 import { getDatabase } from "@/src/server/config/db";
 
 export const metadata: Metadata = {
@@ -41,6 +40,8 @@ function LeadsLoading() {
 }
 
 async function LeadTable() {
+  await io();
+
   let leads: ContactLead[];
 
   try {

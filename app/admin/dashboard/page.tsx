@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { io } from "next/cache";
 import Link from "next/link";
 import { ContactLead } from "@/src/server/models/contact.model";
 import { getDatabase } from "@/src/server/config/db";
@@ -60,6 +61,8 @@ export default function AdminDashboardPage() {
 }
 
 async function LeadCount() {
+  await io();
+
   let count: number;
   try {
     await getDatabase();
