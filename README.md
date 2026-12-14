@@ -22,6 +22,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 The site uses the system Arial font stack to avoid loading unused web fonts.
 
+## Production server (EC2)
+
+Install dependencies, build the production app, and start it on port `3300`:
+
+```bash
+npm ci
+npm run build
+npm start
+```
+
+`npm run dev` remains on port `3000` for local development. For EC2, proxy traffic from Nginx or an Application Load Balancer to port `3300`; if exposing the app directly, allow inbound TCP `3300` in the instance security group and restrict the source where possible.
+
 ## Admin authentication
 
 Set `JWT_SECRET` and `ADMIN_REGISTRATION_KEY` in `.env.local` before using admin authentication. Both values must be at least 32 bytes; keep them private and restart the dev server after changing them. The registration key is required to prevent untrusted users from creating admin accounts.
