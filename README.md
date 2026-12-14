@@ -38,6 +38,18 @@ pm2 save
 
 The PM2 config runs the `npm start` script on port `3300`. Check the process with `pm2 status` and view logs with `pm2 logs techmobiads`. `npm run dev` remains on port `3000` for local development. For EC2, proxy traffic from Nginx or an Application Load Balancer to port `3300`; if exposing the app directly, allow inbound TCP `3300` in the instance security group and restrict the source where possible.
 
+### Automatic deployment
+
+The GitHub Actions workflow runs lint and TypeScript checks on pushes to `main`, then builds and restarts the app on EC2. Add these repository Actions secrets:
+
+- `EC2_HOST`: the instance's public DNS name or IP
+- `EC2_SSH_PRIVATE_KEY`: the private key for the `ubuntu` account
+- `EC2_KNOWN_HOSTS`: the verified SSH host-key line for that same host
+
+The EC2 checkout must be on `main` and able to pull `origin` (configure a read-only GitHub deploy key on EC2 if the repository is private). The workflow expects the checkout at `/home/ubuntu/projects/techmobiads`; update `.github/workflows/deploy.yml` if your path or SSH user differs. Keep the server's ignored `.env.local` in place; the workflow does not transfer secrets.
+
+The EC2 security group must allow SSH from the GitHub Actions runner for deployments to connect. Do not expose SSH to `0.0.0.0/0`; use a restricted runner/network or a self-hosted runner/AWS Systems Manager if you cannot safely allow the hosted runner.
+
 ## Admin authentication
 
 Set `JWT_SECRET` and `ADMIN_REGISTRATION_KEY` in `.env.local` before using admin authentication. Both values must be at least 32 bytes; keep them private and restart the dev server after changing them. The registration key is required to prevent untrusted users from creating admin accounts.
