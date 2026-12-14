@@ -1,6 +1,12 @@
 import { Sequelize } from "sequelize";
-import { initializeContactLeadModel } from "@/src/server/models/contact.model";
-import { initializeAdminUserModel } from "@/src/server/models/user.model";
+import {
+  ContactLead,
+  initializeContactLeadModel,
+} from "@/src/server/models/contact.model";
+import {
+  AdminUser,
+  initializeAdminUserModel,
+} from "@/src/server/models/user.model";
 
 const databaseName = process.env.DB_NAME || "techmobiads";
 const databaseHost = process.env.DB_HOST || "localhost";
@@ -97,7 +103,7 @@ async function initializeDatabase() {
 
   try {
     await sequelize.authenticate();
-    await sequelize.sync();
+    await Promise.all([AdminUser.sync(), ContactLead.sync()]);
     return sequelize;
   } catch (error) {
     if (globalForDatabase.techmobiadsSequelize === sequelize) {
