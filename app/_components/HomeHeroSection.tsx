@@ -76,14 +76,14 @@ export default function HomeHeroSection() {
             className="mt-6 flex flex-col items-start gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-6"
           >
             <Link
-              href="/contact"
+              href="https://techmobiads.trackier.io/"
               className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#022378] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(2,35,120,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#01184F] hover:shadow-lg sm:w-auto"
             >
               <span>Start as an Advertiser</span>
               <span className="h-2 w-2 rounded-full bg-[#39CC00]" />
             </Link>
             <Link
-              href="/contact"
+              href="https://techmobiads.trackier.io/"
               className="inline-flex min-h-14 w-full items-center justify-center rounded-xl border border-white/80 bg-white/75 px-7 py-3.5 text-sm font-bold text-[#071342] shadow-[0_12px_30px_rgba(7,19,66,0.08)] backdrop-blur-md transition-colors hover:border-[#022378]/30 hover:bg-white sm:w-auto"
             >
               Join as a Publisher

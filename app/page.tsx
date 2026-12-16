@@ -18,6 +18,14 @@ export const metadata: Metadata = {
     description:
       "Scale customer acquisition and monetize global traffic with Techmobiads.",
     type: "website",
+    images: [
+      {
+        url: "/images/logo.png",
+        width: 2172,
+        height: 724,
+        alt: "Techmobiads",
+      },
+    ],
   },
 };
 

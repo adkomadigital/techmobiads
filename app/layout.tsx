@@ -20,18 +20,30 @@ export async function generateMetadata(): Promise<Metadata> {
     .split(",")
     .map((keyword) => keyword.trim())
     .filter(Boolean);
+  const siteUrl =
+    settings.siteUrl ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://techmobiads.com";
 
   return {
     title: { default: title, template: `%s | ${siteName}` },
     description,
     keywords,
-    metadataBase: settings.siteUrl ? new URL(settings.siteUrl) : undefined,
+    metadataBase: new URL(siteUrl),
     openGraph: {
       title,
       description,
       siteName,
       type: "website",
       url: settings.siteUrl || undefined,
+      images: [
+        {
+          url: "/images/logo.png",
+          width: 2172,
+          height: 724,
+          alt: siteName,
+        },
+      ],
     },
     twitter: { card: "summary_large_image", title, description },
   };
