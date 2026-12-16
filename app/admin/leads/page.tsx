@@ -52,7 +52,6 @@ async function LeadTable() {
         "createdAt",
         "name",
         "email",
-        "company",
         "phone",
         "interest",
         "message",
@@ -94,7 +93,7 @@ async function LeadTable() {
           <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-5 py-3 font-bold">Contact</th>
-              <th className="px-5 py-3 font-bold">Company / phone</th>
+              <th className="px-5 py-3 font-bold">Phone</th>
               <th className="px-5 py-3 font-bold">Interest</th>
               <th className="px-5 py-3 font-bold">Message</th>
               <th className="px-5 py-3 font-bold">Received</th>
@@ -113,8 +112,7 @@ async function LeadTable() {
                   </a>
                 </td>
                 <td className="px-5 py-4 text-slate-600">
-                  <p>{lead.company || "—"}</p>
-                  <p className="mt-1 text-xs">{lead.phone || "—"}</p>
+                  <p>{lead.phone || "—"}</p>
                 </td>
                 <td className="px-5 py-4 text-slate-700">{lead.interest}</td>
                 <td className="max-w-sm px-5 py-4 text-slate-600">

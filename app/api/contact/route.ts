@@ -4,13 +4,13 @@ import {
   getMailFrom,
   getMailRecipient,
 } from "@/src/server/config/mail";
+import { getSiteSettings } from "@/src/server/config/site-settings";
 import { ContactLead } from "@/src/server/models/contact.model";
 import { getDatabase } from "@/src/server/config/db";
 
 type ContactPayload = {
   name?: unknown;
   email?: unknown;
-  company?: unknown;
   phone?: unknown;
   interest?: unknown;
   message?: unknown;
@@ -45,7 +45,6 @@ function escapeHtml(value: string) {
 async function sendLeadNotification(lead: {
   name: string;
   email: string;
-  company: string;
   phone: string;
   interest: string;
   message: string;
@@ -53,21 +52,20 @@ async function sendLeadNotification(lead: {
   const safe = {
     name: escapeHtml(lead.name),
     email: escapeHtml(lead.email),
-    company: escapeHtml(lead.company || "Not provided"),
     phone: escapeHtml(lead.phone || "Not provided"),
     interest: escapeHtml(lead.interest),
     message: escapeHtml(lead.message).replace(/\n/g, "<br />"),
   };
 
-  await getMailer().sendMail({
-    from: getMailFrom(),
-    to: getMailRecipient(),
+  const settings = await getSiteSettings();
+  await getMailer(settings).sendMail({
+    from: getMailFrom(settings),
+    to: getMailRecipient(settings),
     replyTo: lead.email,
     subject: `New website lead: ${lead.interest}`,
     text: [
       `Name: ${lead.name}`,
       `Email: ${lead.email}`,
-      `Company: ${lead.company || "Not provided"}`,
       `Phone: ${lead.phone || "Not provided"}`,
       `Interest: ${lead.interest}`,
       "",
@@ -77,7 +75,6 @@ async function sendLeadNotification(lead: {
       <h2>New website lead</h2>
       <p><strong>Name:</strong> ${safe.name}</p>
       <p><strong>Email:</strong> ${safe.email}</p>
-      <p><strong>Company:</strong> ${safe.company}</p>
       <p><strong>Phone:</strong> ${safe.phone}</p>
       <p><strong>Interest:</strong> ${safe.interest}</p>
       <p><strong>Message:</strong><br />${safe.message}</p>
@@ -99,7 +96,6 @@ export async function POST(request: Request) {
 
   const name = getText(payload.name, 100);
   const email = getText(payload.email, 254);
-  const company = getText(payload.company, 150);
   const phone = getText(payload.phone, 50);
   const interest = getText(payload.interest, 100);
   const message = getText(payload.message, 3000);
@@ -124,7 +120,7 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
     name,
     email,
-    company,
+    company: "",
     phone,
     interest,
     message,

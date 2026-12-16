@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import AdvertiserShowcaseSection from "@/app/_components/AdvertiserShowcaseSection";
 import GrowthCtaSection from "@/app/_components/GrowthCtaSection";
-import HeroShowcase from "@/app/_components/HeroShowcase";
+import HomeHeroSection from "@/app/_components/HomeHeroSection";
+import JoinNetworkSection from "@/app/_components/JoinNetworkSection";
 import NumbersMatter from "@/app/_components/NumbersMatter";
+import ScrollReveal from "@/app/_components/ScrollReveal";
 import ServicesSection from "@/app/_components/ServicesSection";
 import TestimonialsSection from "@/app/_components/TestimonialsSection";
 import VisionSection from "@/app/_components/VisionSection";
@@ -21,11 +24,28 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroShowcase visionSlide={<VisionSection />} />
-      <NumbersMatter />
-      <ServicesSection />
-      <TestimonialsSection />
-      <GrowthCtaSection />
+      <HomeHeroSection />
+      <ScrollReveal>
+        <VisionSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <AdvertiserShowcaseSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <JoinNetworkSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <NumbersMatter />
+      </ScrollReveal>
+      <ScrollReveal>
+        <ServicesSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <TestimonialsSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <GrowthCtaSection />
+      </ScrollReveal>
     </>
   );
 }

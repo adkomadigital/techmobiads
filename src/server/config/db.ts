@@ -3,10 +3,18 @@ import {
   ContactLead,
   initializeContactLeadModel,
 } from "@/src/server/models/contact.model";
+
+
 import {
   AdminUser,
   initializeAdminUserModel,
 } from "@/src/server/models/user.model";
+
+
+import {
+  initializeSiteSettingModel,
+  SiteSetting,
+} from "@/src/server/models/site-setting.model";
 
 const databaseName = process.env.DB_NAME || "techmobiads";
 const databaseHost = process.env.DB_HOST || "localhost";
@@ -31,6 +39,7 @@ const connectionConfig = {
 const globalForDatabase = globalThis as typeof globalThis & {
   techmobiadsSequelize?: Sequelize;
   techmobiadsDatabaseReady?: Promise<Sequelize>;
+  techmobiadsSiteSettingsReady?: Promise<void>;
 };
 
 async function ensureDatabaseExists() {
@@ -79,6 +88,22 @@ export async function getDatabase() {
 
   initializeAdminUserModel(sequelize);
   initializeContactLeadModel(sequelize);
+  initializeSiteSettingModel(sequelize);
+
+  let siteSettingsReady = globalForDatabase.techmobiadsSiteSettingsReady;
+  if (!siteSettingsReady) {
+    siteSettingsReady = SiteSetting.sync().then(() => undefined);
+    globalForDatabase.techmobiadsSiteSettingsReady = siteSettingsReady;
+  }
+  try {
+    await siteSettingsReady;
+  } catch (error) {
+    if (globalForDatabase.techmobiadsSiteSettingsReady === siteSettingsReady) {
+      globalForDatabase.techmobiadsSiteSettingsReady = undefined;
+    }
+    throw error;
+  }
+
   return sequelize;
 }
 
@@ -100,10 +125,16 @@ async function initializeDatabase() {
   globalForDatabase.techmobiadsSequelize = sequelize;
   initializeAdminUserModel(sequelize);
   initializeContactLeadModel(sequelize);
+  initializeSiteSettingModel(sequelize);
 
   try {
     await sequelize.authenticate();
-    await Promise.all([AdminUser.sync(), ContactLead.sync()]);
+    await Promise.all([
+      AdminUser.sync(),
+      ContactLead.sync(),
+      SiteSetting.sync(),
+    ]);
+    globalForDatabase.techmobiadsSiteSettingsReady = Promise.resolve();
     return sequelize;
   } catch (error) {
     if (globalForDatabase.techmobiadsSequelize === sequelize) {

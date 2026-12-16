@@ -4,18 +4,43 @@ import Navbar from "@/app/_components/Navbar";
 import Footer from "@/app/_components/Footer";
 import PageIntro from "@/app/_components/PageIntro";
 import PublicChrome from "@/app/_components/PublicChrome";
+import SiteCustomCode from "@/app/_components/SiteCustomCode";
+import {
+  getSiteSettings,
+  getSocialLinks,
+} from "@/src/server/config/site-settings";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Techmobiads | Global Performance & Affiliate Marketing Network",
-    template: "%s | Techmobiads",
-  },
-  description:
-    "Techmobiads connects advertisers, brands, and publishers worldwide through measurable, result-oriented performance marketing solutions.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const siteName = settings.siteName;
+  const title = settings.metaTitle;
+  const description = settings.metaDescription;
+  const keywords = settings.metaKeywords
+    .split(",")
+    .map((keyword) => keyword.trim())
+    .filter(Boolean);
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+  return {
+    title: { default: title, template: `%s | ${siteName}` },
+    description,
+    keywords,
+    metadataBase: settings.siteUrl ? new URL(settings.siteUrl) : undefined,
+    openGraph: {
+      title,
+      description,
+      siteName,
+      type: "website",
+      url: settings.siteUrl || undefined,
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const settings = await getSiteSettings();
+  const socialLinks = getSocialLinks(settings);
+
   return (
     <html
       lang="en"
@@ -25,18 +50,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-white text-slate-900"
       >
+        {settings.customCode &&
+          settings.customCodePlacement === "head" && (
+            <SiteCustomCode
+              code={settings.customCode}
+              placement="head"
+            />
+          )}
         <Suspense fallback={null}>
           <PublicChrome>
-            <Navbar />
+            <Navbar socialLinks={socialLinks} />
             <PageIntro />
           </PublicChrome>
         </Suspense>
         <main className="flex-1">{children}</main>
         <Suspense fallback={null}>
           <PublicChrome>
-            <Footer />
+            <Footer
+              siteName={settings.siteName}
+              contactEmail={settings.contactEmail}
+              contactPhone={settings.contactPhone}
+              socialLinks={socialLinks}
+            />
           </PublicChrome>
         </Suspense>
+        {settings.customCode &&
+          settings.customCodePlacement === "body" && (
+            <SiteCustomCode
+              code={settings.customCode}
+              placement="body"
+            />
+          )}
       </body>
     </html>
   );

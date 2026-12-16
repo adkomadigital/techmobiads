@@ -74,7 +74,9 @@ Successful registration returns `201 Created`. Invalid input returns `400`, an i
 
 Sign in at `http://localhost:3000/login`. A successful login returns `200 OK`, sets a one-hour, HttpOnly JWT cookie, and redirects to `/admin/dashboard`; invalid credentials return `401`. All `/admin` routes require a valid admin JWT. The JWT secret must be configured for login to succeed.
 
-The admin dashboard includes recent contact leads and a read-only settings page for SMTP and site details. Values are read from the server environment; SMTP passwords are never displayed.
+The admin settings page has tabs for site/contact details, social links, search metadata, trusted head/body HTML snippets, and SMTP. Changes autosave to the database; the public contact page, navigation/footer links, site metadata, custom snippets, and contact email delivery use the saved values. SMTP passwords are encrypted at rest using a key derived from `JWT_SECRET`, are never returned to the browser, and are preserved when the password field is left blank. Keep `JWT_SECRET` stable or previously saved SMTP passwords cannot be decrypted.
+
+Custom HTML and JavaScript snippets are inserted on public pages at the selected head/body placement. Raw JavaScript is wrapped automatically; full HTML snippets can include their own `<script>` tags. Only add code from a trusted source, and update the privacy/cookie disclosures and any required consent handling before enabling analytics or tracking.
 
 ## Database connectivity check
 

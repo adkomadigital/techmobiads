@@ -1,4 +1,5 @@
 import Image from "next/image";
+import HeroSection from "@/app/_components/HeroSection";
 
 const visionPillars = [
   {
@@ -20,7 +21,10 @@ const visionPillars = [
 
 export default function VisionSection() {
   return (
-    <div className="relative isolate flex min-h-full w-full items-center overflow-hidden bg-[#f4f7ff] py-16 text-[#071342] sm:py-24 lg:py-12">
+    <HeroSection
+      labelledBy="vision-heading"
+      className="items-center bg-[#f4f7ff] py-16 text-[#071342] sm:py-24 lg:py-12"
+    >
       <Image
         src="/images/homehero2.webp"
         alt=""
@@ -149,6 +153,6 @@ export default function VisionSection() {
           </div>
         </div>
       </div>
-    </div>
+    </HeroSection>
   );
 }

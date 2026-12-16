@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -22,18 +22,23 @@ const colTwoLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-const socialLinks = [
-  { href: "#facebook", label: "facebook" },
-  { href: "#instagram", label: "instagram" },
-  { href: "#x", label: "x" },
-  { href: "#linkedin", label: "linkedin" },
-  { href: "#youtube", label: "youtube" },
-];
+const scrolledNavbarStyle: CSSProperties = {
+  borderBottomColor: "rgb(255 255 255 / 55%)",
+  backgroundColor: "rgb(245 248 252 / 48%)",
+  boxShadow: "0 4px 20px rgb(7 19 66 / 6%)",
+  WebkitBackdropFilter: "blur(16px) saturate(145%)",
+  backdropFilter: "blur(16px) saturate(145%)",
+};
 
-export default function Navbar() {
+export default function Navbar({
+  socialLinks,
+}: {
+  socialLinks: { href: string; label: string }[];
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const [isScrolledOnDesktop, setIsScrolledOnDesktop] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -42,6 +47,22 @@ export default function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!isHome) return;
+
+    const updateScrollState = () =>
+      setIsScrolledOnDesktop(window.innerWidth >= 1024 && window.scrollY > 0);
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, [isHome]);
 
   const renderLink = (link: { href: string; label: string }) => {
     const isActive =
@@ -70,7 +91,10 @@ export default function Navbar() {
   return (
     <>
       <header
+        style={isHome && isScrolledOnDesktop ? scrolledNavbarStyle : undefined}
         className={`z-40 border-b border-white/60 bg-white/70 shadow-sm backdrop-blur-xl transition-all duration-300 ${
+          isHome && !isScrolledOnDesktop ? "navbar--over-home-hero" : ""
+        } ${
           isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
         }`}
       >
@@ -118,11 +142,38 @@ export default function Navbar() {
           <div className="flex items-center justify-end gap-2 sm:gap-3">
            
             <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#022378] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#01184F] hover:shadow sm:px-4 sm:py-2 sm:text-sm"
+              href="https://techmobiads.trackier.io/"
+              aria-label="Login to Techmobiads"
+              className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl border border-white/20 bg-gradient-to-br from-[#0b3b91] via-[#022378] to-[#01184F] px-3.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(2,35,120,0.2)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#87CEFA]/60 hover:shadow-[0_10px_26px_rgba(2,35,120,0.32)] active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#87CEFA] sm:px-4 sm:text-sm"
             >
-              <span>Get Started</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#38D400]" />
+              
+              <span className="grid h-7 w-7 place-items-center rounded-lg border border-white/15 bg-white/10 text-[#d9f1ff] transition-colors duration-300 group-hover:bg-white/20">
+
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-4 w-4"
+                >
+                  <path
+                    d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M10 16l4-4-4-4m4 4H3"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5"
+                  />
+                </svg>
+              </span>
+              <span>Login</span>
+              <span className="h-2 w-2 rounded-full bg-[#39CC00] shadow-[0_0_10px_rgba(57,204,0,0.8)]" />
             </Link>
           </div>
         </div>
@@ -195,17 +246,21 @@ export default function Navbar() {
             </nav>
 
             {/* Vertical Socials (Right) */}
-            <div className="ml-8 hidden flex-col items-center gap-5 sm:flex">
+            {socialLinks.length > 0 && (
+              <div className="ml-8 hidden flex-col items-center gap-5 sm:flex">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-xs font-semibold tracking-wider text-[#071342]/70 transition-colors hover:text-[#022378] [writing-mode:vertical-rl]"
                 >
                   {social.label}
                 </a>
               ))}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Bottom Bar */}

@@ -1,41 +1,51 @@
 import nodemailer, { type Transporter } from "nodemailer";
+import type { SiteSettings } from "@/src/server/config/site-settings";
 
 const globalForMail = globalThis as typeof globalThis & {
   techmobiadsMailer?: Transporter;
+  techmobiadsMailConfig?: string;
 };
 
-function getRequiredEnvironment(name: string) {
-  const value = process.env[name]?.trim();
-
-  if (!value) {
-    throw new Error(`${name} is required for SMTP delivery.`);
+export function getMailer(settings: SiteSettings) {
+  const { smtpHost, smtpPort, smtpSecure, smtpUser, smtpPassword } = settings;
+  if (!smtpHost || !smtpUser || !smtpPassword) {
+    throw new Error(
+      "SMTP host, username, and password must be configured in admin settings."
+    );
   }
 
-  return value;
-}
-
-export function getMailer() {
-  if (!globalForMail.techmobiadsMailer) {
+  const configKey = JSON.stringify([
+    smtpHost,
+    smtpPort,
+    smtpSecure,
+    smtpUser,
+    smtpPassword,
+  ]);
+  if (globalForMail.techmobiadsMailConfig !== configKey) {
+    globalForMail.techmobiadsMailer?.close();
     globalForMail.techmobiadsMailer = nodemailer.createTransport({
-      host: getRequiredEnvironment("MAIL_HOST"),
-      port: Number(process.env.MAIL_PORT || 587),
-      secure: process.env.MAIL_SECURE === "true",
-      auth: {
-        user: getRequiredEnvironment("MAIL_USER"),
-        pass: getRequiredEnvironment("MAIL_PASSWORD"),
-      },
+      host: smtpHost,
+      port: Number(smtpPort),
+      secure: smtpSecure,
+      auth: { user: smtpUser, pass: smtpPassword },
     });
+    globalForMail.techmobiadsMailConfig = configKey;
   }
-
-  return globalForMail.techmobiadsMailer;
+  const mailer = globalForMail.techmobiadsMailer;
+  if (!mailer) throw new Error("SMTP transporter could not be initialized.");
+  return mailer;
 }
 
-export function getMailFrom() {
-  const name = process.env.MAIL_FROM_NAME || "Techmobiads";
-  const email = getRequiredEnvironment("MAIL_FROM_EMAIL");
+export function getMailFrom(settings: SiteSettings) {
+  const name = settings.smtpFromName || settings.siteName;
+  const email = settings.smtpFromEmail;
+  if (!email) throw new Error("SMTP sender email must be configured.");
   return `"${name.replace(/["\\]/g, "")}" <${email}>`;
 }
 
-export function getMailRecipient() {
-  return getRequiredEnvironment("MAIL_TO");
+export function getMailRecipient(settings: SiteSettings) {
+  if (!settings.smtpTo) {
+    throw new Error("SMTP lead recipient must be configured.");
+  }
+  return settings.smtpTo;
 }

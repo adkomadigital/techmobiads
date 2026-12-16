@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const footerSections = [
@@ -37,7 +38,17 @@ const footerSections = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({
+  siteName,
+  contactEmail,
+  contactPhone,
+  socialLinks,
+}: {
+  siteName: string;
+  contactEmail: string;
+  contactPhone: string;
+  socialLinks: { href: string; label: string }[];
+}) {
   return (
     <footer className="border-t border-slate-200 bg-[#071342] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -48,12 +59,14 @@ export default function Footer() {
               href="/"
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white px-4 py-2.5 text-[#071342] shadow-md shadow-black/10 transition-shadow hover:shadow-lg"
             >
-              <span className="text-xl font-bold tracking-tight text-[#071342]">
-                Techmob<span className="relative">i<span className="absolute -top-0.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#38D400]" /></span>
-              </span>
-              <span className="rounded-lg bg-[#022378] px-2 py-0.5 text-sm font-bold text-white">
-                ads
-              </span>
+              <Image
+                src="/images/logo.webp"
+                alt={siteName}
+                width={280}
+                height={70}
+                sizes="180px"
+                className="h-10 w-auto object-contain"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300/80">
               Global affiliate marketing and performance-driven digital
@@ -74,6 +87,42 @@ export default function Footer() {
                 Send an Inquiry
               </Link>
             </div>
+            <div className="mt-5 space-y-2 text-sm text-slate-300">
+              {contactEmail && (
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="block transition-colors hover:text-white"
+                >
+                  {contactEmail}
+                </a>
+              )}
+              {contactPhone && (
+                <a
+                  href={`tel:${contactPhone}`}
+                  className="block transition-colors hover:text-white"
+                >
+                  {contactPhone}
+                </a>
+              )}
+            </div>
+            {socialLinks.length > 0 && (
+              <nav
+                aria-label="Social media"
+                className="mt-5 flex flex-wrap gap-x-4 gap-y-2"
+              >
+                {socialLinks.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-slate-300 transition-colors hover:text-white"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </nav>
+            )}
           </div>
 
           {/* Link Columns */}
@@ -101,7 +150,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 sm:flex-row">
           <p className="text-xs text-slate-300">
-            &copy; 2026 Techmobiads. All rights reserved.
+            &copy; {siteName}. All rights reserved.
           </p>
           <p className="text-xs text-slate-300">
             Performance Marketing &bull; CPA &bull; CPL &bull; CPS &bull; CPI

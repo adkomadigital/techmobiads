@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/app/_components/ContactForm";
+import { getSiteSettings } from "@/src/server/config/site-settings";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -8,28 +9,53 @@ export const metadata: Metadata = {
     "Contact Techmobiads to discuss performance marketing, campaign growth, and partnership opportunities.",
 };
 
-const contactOptions = [
-  {
-    label: "Email",
-    value: "hello@techmobiads.com",
-    href: "mailto:hello@techmobiads.com",
-    icon: "M4 6h16v12H4V6zm0 1l8 6 8-6",
-  },
-  {
-    label: "Response time",
-    value: "Within one business day",
-    href: null,
-    icon: "M12 7v5l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z",
-  },
-  {
-    label: "Global presence",
-    value: "India · Singapore · UAE · UK · USA",
-    href: "/global-reach",
-    icon: "M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.2-2.5 3.3-5.5 3.3-9S14.2 5.5 12 3m0 18c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3M3.6 9h16.8M3.6 15h16.8",
-  },
-];
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+  const contactOptions = [
+    ...(settings.contactEmail
+      ? [
+          {
+            label: "Email",
+            value: settings.contactEmail,
+            href: `mailto:${settings.contactEmail}`,
+            icon: "M4 6h16v12H4V6zm0 1l8 6 8-6",
+          },
+        ]
+      : []),
+    ...(settings.contactPhone
+      ? [
+          {
+            label: "Phone",
+            value: settings.contactPhone,
+            href: `tel:${settings.contactPhone}`,
+            icon: "M5 4h4l2 5-3 2a14 14 0 006 6l2-3 5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2z",
+          },
+        ]
+      : []),
+    ...(settings.contactAddress
+      ? [
+          {
+            label: "Business address",
+            value: settings.contactAddress,
+            href: null,
+            icon: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0zm-8 2a2 2 0 100-4 2 2 0 000 4z",
+          },
+        ]
+      : []),
+    {
+      label: "Response time",
+      value: "Within one business day",
+      href: null,
+      icon: "M12 7v5l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z",
+    },
+    {
+      label: "Global presence",
+      value: "India · Singapore · UAE · UK · USA",
+      href: "/global-reach",
+      icon: "M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.2-2.5 3.3-5.5 3.3-9S14.2 5.5 12 3m0 18c-2.2-2.5-3.3-5.5-3.3-9S9.8 5.5 12 3M3.6 9h16.8M3.6 15h16.8",
+    },
+  ];
 
-export default function ContactPage() {
   return (
     <div className="bg-white text-[#071342]">
       <section className="relative isolate overflow-hidden bg-[#071342] text-white">

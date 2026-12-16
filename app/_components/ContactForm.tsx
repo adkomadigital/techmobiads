@@ -85,28 +85,16 @@ export default function ContactForm() {
         </FormField>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <FormField label="Company" name="company">
-          <input
-            id="company"
-            name="company"
-            type="text"
-            autoComplete="organization"
-            placeholder="Company name"
-            className="form-control"
-          />
-        </FormField>
-        <FormField label="Phone" name="phone">
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="+1 000 000 0000"
-            className="form-control"
-          />
-        </FormField>
-      </div>
+      <FormField label="Phone" name="phone">
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          placeholder="+1 000 000 0000"
+          className="form-control"
+        />
+      </FormField>
 
       <FormField label="How can we help?" name="interest" required>
         <select
