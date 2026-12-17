@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import services from "@/app/_data/services";
 
 type PageDetails = {
   title: string;
@@ -67,7 +68,7 @@ const pageDetails: Record<string, PageDetails> = {
   "/services": {
     title: "Our services",
     description:
-      "Flexible performance marketing solutions built around your goals and audiences.",
+      "Digital marketing, growth, and development services built around your goals.",
   },
   "/terms-and-conditions": {
     title: "Terms and conditions",
@@ -109,6 +110,15 @@ function getPageDetails(pathname: string): PageDetails {
 
   const segments = pathname.split("/").filter(Boolean);
   const section = segments[0];
+  if (section === "services" && segments[1]) {
+    const service = services.find((item) => item.slug === segments[1]);
+    if (service) {
+      return {
+        title: service.title,
+        description: service.description,
+      };
+    }
+  }
   const sectionDetails = pageDetails[`/${section}`];
 
   if (sectionDetails) {

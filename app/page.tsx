@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import AdvertiserShowcaseSection from "@/app/_components/AdvertiserShowcaseSection";
 import GrowthCtaSection from "@/app/_components/GrowthCtaSection";
 import HomeHeroSection from "@/app/_components/HomeHeroSection";
-import JoinNetworkSection from "@/app/_components/JoinNetworkSection";
 import NumbersMatter from "@/app/_components/NumbersMatter";
 import ScrollReveal from "@/app/_components/ScrollReveal";
 import ServicesSection from "@/app/_components/ServicesSection";
@@ -38,9 +37,6 @@ export default function HomePage() {
       </ScrollReveal>
       <ScrollReveal>
         <AdvertiserShowcaseSection />
-      </ScrollReveal>
-      <ScrollReveal>
-        <JoinNetworkSection />
       </ScrollReveal>
       <ScrollReveal>
         <NumbersMatter />

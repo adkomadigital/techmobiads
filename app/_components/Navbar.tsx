@@ -4,6 +4,7 @@ import { useState, useEffect, type CSSProperties } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import services from "@/app/_data/services";
 
 const colOneLinks = [
   { href: "/", label: "Home" },
@@ -13,6 +14,17 @@ const colOneLinks = [
   { href: "/services", label: "Services" },
   { href: "/global-reach", label: "Global Reach" },
   { href: "/blogs", label: "Blogs" },
+];
+
+const serviceNavGroups = [
+  {
+    title: "Digital marketing & growth",
+    services: services.filter((service) => service.category === "growth"),
+  },
+  {
+    title: "Development & tech",
+    services: services.filter((service) => service.category === "technology"),
+  },
 ];
 
 const colTwoLinks = [
@@ -224,7 +236,7 @@ export default function Navbar({
           </div>
 
           {/* Main Content: Left Regions + 2-Column Links + Right Socials */}
-          <div className="mx-auto flex w-full max-w-5xl flex-1 items-center py-8">
+          <div className="mx-auto flex min-h-0 w-full max-w-5xl flex-1 items-start overflow-y-auto py-8">
             {/* Vertical Regions (Left) */}
             <div className="mr-8 hidden items-center sm:flex md:mr-14">
               <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#071342]/60 [writing-mode:vertical-rl] rotate-180">
@@ -238,7 +250,47 @@ export default function Navbar({
               aria-label="Full screen navigation"
             >
               <div className="flex flex-col gap-4 sm:gap-5">
-                {colOneLinks.map(renderLink)}
+                {colOneLinks.map((link) => (
+                  <div key={link.href}>
+                    {renderLink(link)}
+                    {link.href === "/services" && (
+                      <div className="ml-1 mt-3 space-y-4 border-l border-slate-200 pl-4">
+                        {serviceNavGroups.map((group) => (
+                          <section key={group.title}>
+                            <Link
+                              href="/services#service-directory"
+                              onClick={() => setMenuOpen(false)}
+                              className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#022378] transition-colors hover:text-[#38A900]"
+                            >
+                              {group.title}
+                            </Link>
+                            <div className="mt-1.5 grid grid-cols-1 gap-x-2 gap-y-0.5 sm:grid-cols-2">
+                              {group.services.map((service) => (
+                                <Link
+                                  key={service.slug}
+                                  href={`/services/${service.slug}`}
+                                  onClick={() => setMenuOpen(false)}
+                                  aria-current={
+                                    pathname === `/services/${service.slug}`
+                                      ? "page"
+                                      : undefined
+                                  }
+                                  className={`rounded-md px-2 py-1 text-sm leading-5 transition-colors hover:bg-[#022378]/5 hover:text-[#022378] ${
+                                    pathname === `/services/${service.slug}`
+                                      ? "font-bold text-[#022378]"
+                                      : "font-medium text-slate-600"
+                                  }`}
+                                >
+                                  {service.title}
+                                </Link>
+                              ))}
+                            </div>
+                          </section>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
               <div className="flex flex-col gap-4 sm:gap-5">
                 {colTwoLinks.map(renderLink)}

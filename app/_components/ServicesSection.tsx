@@ -1,59 +1,124 @@
 import Link from "next/link";
 import services from "@/app/_data/services";
 
+const serviceIconPaths: Record<string, string[]> = {
+  affiliate: [
+    "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+    "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+    "M20 8v6",
+    "M23 11h-6",
+  ],
+  chart: ["M3 17l6-6 4 4 8-9", "M15 6h6v6"],
+  users: [
+    "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+    "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+    "M22 21v-2a4 4 0 0 0-3-3.87",
+    "M16 3.13a4 4 0 0 1 0 7.75",
+  ],
+  mobile: [
+    "M5 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z",
+    "M12 18h.01",
+  ],
+  bag: ["M6 7h12l1 14H5L6 7z", "M9 7a3 3 0 0 1 6 0"],
+  activity: ["M22 12h-4l-3 9L9 3l-3 9H2"],
+};
+
 export default function ServicesSection() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="bg-white py-16 text-[#071342] sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-[#f7f9fc] py-16 text-[#071342] sm:py-20 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-[#87CEFA]/15 blur-3xl"
+      />
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mb-9 flex flex-col gap-5 sm:mb-11 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#022378]">
-              What We Do
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#022378]">
+              <span className="h-2 w-2 rounded-full bg-[#38A900]" />
+              Services
             </p>
             <h2
               id="services-heading"
-              className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+              className="mt-3 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl"
             >
-              Performance marketing services
+              Growth, built around your goals.
             </h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-              Flexible solutions to help advertisers grow and publishers
-              monetize.
+            <p className="mt-3 max-w-xl text-base leading-7 text-slate-600">
+              Six focused ways to reach more people, earn better results, and
+              keep moving forward.
             </p>
           </div>
           <Link
             href="/services"
-            className="inline-flex w-fit items-center gap-2 rounded-lg bg-[#022378] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#01184F]"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-[#022378]/15 bg-white px-5 py-3 text-sm font-bold text-[#022378] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#022378]/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#022378]"
           >
             View all services
-            <span aria-hidden="true">&rarr;</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </Link>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
+          {services.slice(0, 6).map((service, index) => (
             <article
               key={service.slug}
-              className="group rounded-2xl border border-[#022378]/10 bg-slate-50/70 p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#022378]/25 hover:bg-white hover:shadow-[0_14px_36px_rgba(7,19,66,0.10)] sm:p-6"
+              className="group h-full rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(7,19,66,0.025)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#022378]/20 hover:shadow-[0_18px_42px_rgba(7,19,66,0.09)]"
             >
-              <span className="inline-flex rounded-md bg-[#022378]/5 px-2.5 py-1 text-xs font-semibold text-[#022378]">
-                {service.tag}
-              </span>
-              <h3 className="mt-4 text-lg font-bold tracking-tight text-[#071342]">
-                {service.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {service.description}
-              </p>
               <Link
-                href={`/services#${service.slug}`}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#022378] hover:text-[#01184F]"
+                href={`/services/${service.slug}`}
+                className="flex h-full flex-col rounded-2xl p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#022378] sm:p-6"
               >
-                Learn more
-                <span aria-hidden="true">&rarr;</span>
+                <div className="flex items-start justify-between">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#022378]/[0.06] text-[#022378] transition-all duration-300 group-hover:bg-[#022378] group-hover:text-white">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="h-5 w-5"
+                    >
+                      {serviceIconPaths[service.icon].map((path) => (
+                        <path
+                          key={path}
+                          d={path}
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      ))}
+                    </svg>
+                  </span>
+                  <span className="text-xs font-bold tracking-[0.12em] text-slate-300 transition-colors group-hover:text-[#022378]/55">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <span className="mt-6 inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                  {service.tag}
+                </span>
+                <h3 className="mt-3 text-lg font-bold tracking-tight text-[#0B2340]">
+                  {service.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {service.description}
+                </p>
+
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#022378]">
+                  Explore service
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </span>
               </Link>
             </article>
           ))}
