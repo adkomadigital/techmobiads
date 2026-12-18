@@ -138,7 +138,7 @@ function getPageDetails(pathname: string): PageDetails {
 export default function PageIntro({ siteName }: { siteName: string }) {
   const pathname = usePathname();
 
-  if (pathname === "/") {
+  if (pathname === "/" || pathname.startsWith("/services/")) {
     return null;
   }
 
