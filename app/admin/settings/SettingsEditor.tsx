@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import type { PublicSiteSettings } from "@/src/server/config/site-settings";
+import { refreshSiteSettings } from "@/app/admin/settings/actions";
 
 type SettingsForm = PublicSiteSettings & { smtpPassword: string };
 type TextSetting = {
@@ -85,7 +85,6 @@ export default function SettingsEditor({
   initialSettings: PublicSiteSettings;
   initialSmtpPasswordConfigured: boolean;
 }) {
-  const router = useRouter();
   const [form, setForm] = useState<SettingsForm>({
     ...initialSettings,
     smtpPassword: "",
@@ -133,8 +132,8 @@ export default function SettingsEditor({
         if (typeof result.smtpPasswordConfigured === "boolean") {
           setSmtpPasswordConfigured(result.smtpPasswordConfigured);
         }
+        await refreshSiteSettings();
         setSaveState(pendingForm.current ? "saving" : "saved");
-        router.refresh();
       } catch (error) {
         setSaveState("error");
         setErrorMessage(
@@ -145,7 +144,7 @@ export default function SettingsEditor({
     }
 
     isSaving.current = false;
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     if (!hasChanges.current) return;

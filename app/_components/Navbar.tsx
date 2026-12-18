@@ -44,8 +44,10 @@ const scrolledNavbarStyle: CSSProperties = {
 
 export default function Navbar({
   socialLinks,
+  siteName,
 }: {
   socialLinks: { href: string; label: string }[];
+  siteName: string;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -141,7 +143,7 @@ export default function Navbar({
             >
               <Image
                 src="/images/logo.webp"
-                alt="Techmobiads"
+                alt={siteName}
                 width={280}
                 height={70}
                 sizes="(max-width: 639px) 144px, 256px"
@@ -224,7 +226,7 @@ export default function Navbar({
             <Link href="/" onClick={() => setMenuOpen(false)}>
               <Image
                 src="/images/logo.webp"
-                alt="Techmobiads"
+                alt={siteName}
                 width={260}
                 height={64}
                 sizes="(max-width: 639px) 195px, 227px"

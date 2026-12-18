@@ -32,7 +32,33 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminLeadsPage({
+export default function AdminLeadsPage({
+  searchParams,
+}: {
+  searchParams: Promise<SearchParams>;
+}) {
+  return (
+    <div className="mx-auto max-w-7xl space-y-6">
+      <section>
+        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#38A900]">
+          Enquiries
+        </p>
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#071342]">
+          Contact leads
+        </h2>
+        <p className="mt-2 text-sm text-slate-600">
+          Review and filter submissions from the website contact form.
+        </p>
+      </section>
+
+      <Suspense fallback={<LeadsLoading />}>
+        <LeadsContent searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function LeadsContent({
   searchParams,
 }: {
   searchParams: Promise<SearchParams>;
@@ -54,28 +80,12 @@ export default async function AdminLeadsPage({
       : 1;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6">
-      <section>
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#38A900]">
-          Enquiries
-        </p>
-        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#071342]">
-          Contact leads
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Review and filter submissions from the website contact form.
-        </p>
-      </section>
-
-      <Suspense fallback={<LeadsLoading />}>
-        <LeadTable
-          query={query}
-          interest={selectedInterest}
-          range={range}
-          requestedPage={page}
-        />
-      </Suspense>
-    </div>
+    <LeadTable
+      query={query}
+      interest={selectedInterest}
+      range={range}
+      requestedPage={page}
+    />
   );
 }
 

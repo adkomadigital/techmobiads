@@ -1,5 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 import services from "@/app/_data/services";
+
+const serviceImagePaths: Record<string, string> = {
+  "affiliate-marketing": "/images/Affiliatemarketing.webp",
+  "performance-marketing": "/images/perfomancemarketing.webp",
+  "lead-generation": "/images/leadgenration.webp",
+  "mobile-app-marketing": "/images/mobileappmarketing.webp",
+  "e-commerce-marketing": "/images/ecommercemarketing.webp",
+  "campaign-tracking-optimization":
+    "/images/campign_tracking_and_optimization.webp",
+};
 
 const serviceIconPaths: Record<string, string[]> = {
   affiliate: [
@@ -69,56 +80,70 @@ export default function ServicesSection() {
           {services.slice(0, 6).map((service, index) => (
             <article
               key={service.slug}
-              className="group h-full rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(7,19,66,0.025)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#022378]/20 hover:shadow-[0_18px_42px_rgba(7,19,66,0.09)]"
+              className="group h-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-[0_4px_18px_rgba(7,19,66,0.025)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#022378]/20 hover:shadow-[0_18px_42px_rgba(7,19,66,0.09)]"
             >
               <Link
                 href={`/services/${service.slug}`}
-                className="flex h-full flex-col rounded-2xl p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#022378] sm:p-6"
+                className="flex h-full flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#022378]"
               >
-                <div className="flex items-start justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#022378]/[0.06] text-[#022378] transition-all duration-300 group-hover:bg-[#022378] group-hover:text-white">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="h-5 w-5"
-                    >
-                      {serviceIconPaths[service.icon].map((path) => (
-                        <path
-                          key={path}
-                          d={path}
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      ))}
-                    </svg>
-                  </span>
-                  <span className="text-xs font-bold tracking-[0.12em] text-slate-300 transition-colors group-hover:text-[#022378]/55">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-50">
+                  <Image
+                    src={serviceImagePaths[service.slug]}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain"
+                  />
                 </div>
 
-                <span className="mt-6 inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
-                  {service.tag}
-                </span>
-                <h3 className="mt-3 text-lg font-bold tracking-tight text-[#0B2340]">
-                  {service.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">
-                  {service.description}
-                </p>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#022378]/[0.06] text-[#022378]">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          className="h-4 w-4"
+                        >
+                          {serviceIconPaths[service.icon].map((path) => (
+                            <path
+                              key={path}
+                              d={path}
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          ))}
+                        </svg>
+                      </span>
+                      <span className="inline-flex w-fit rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                        {service.tag}
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold tracking-[0.12em] text-slate-300">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold tracking-tight text-[#0B2340]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">
+                    {service.description}
+                  </p>
 
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#022378]">
-                  Explore service
-                  <span
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#022378]">
+                    Explore service
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
                   </span>
-                </span>
+                </div>
               </Link>
             </article>
           ))}

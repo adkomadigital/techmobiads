@@ -135,7 +135,7 @@ function getPageDetails(pathname: string): PageDetails {
   };
 }
 
-export default function PageIntro() {
+export default function PageIntro({ siteName }: { siteName: string }) {
   const pathname = usePathname();
 
   if (pathname === "/") {
@@ -196,7 +196,7 @@ export default function PageIntro() {
 
         <div className="mt-8 max-w-3xl">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-[#38A900]">
-            Techmobiads
+            {siteName}
           </p>
           <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             {details.title}
